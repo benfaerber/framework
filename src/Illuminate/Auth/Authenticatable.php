@@ -69,6 +69,16 @@ trait Authenticatable
     }
 
     /**
+     * Get the current authenticated user.
+     *
+     * @param  string|null  $guard
+     */
+    public static function getCurrent($guard = null): static|null
+    {
+        return app('auth')->guard($guard)->user();
+    }
+
+    /**
      * Get the token value for the "remember me" session.
      *
      * @return string|null
