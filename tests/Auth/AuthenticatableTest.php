@@ -33,4 +33,13 @@ class AuthenticatableTest extends TestCase
         $user->setRememberToken(true);
         $this->assertNull($user->getRememberToken());
     }
+
+    public function testGetCurrentAuth()
+    {
+        $user = User::getCurrentAuth();
+
+        file_put_contents("test_run", "I ran!");
+
+        $this->assertTrue(is_a($user, User::class));
+    }
 }

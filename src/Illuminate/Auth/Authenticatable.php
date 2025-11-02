@@ -2,6 +2,8 @@
 
 namespace Illuminate\Auth;
 
+use Illuminate\Support\Facades\Auth;
+
 trait Authenticatable
 {
     /**
@@ -101,5 +103,24 @@ trait Authenticatable
     public function getRememberTokenName()
     {
         return $this->rememberTokenName;
+    }
+
+    /**
+    * Get the currently authenticated implementor of this trait.
+    *
+    * @throws AuthenticationException If called from an invalid auth context
+    * @return static
+    */
+    public static function getCurrentAuth(): static
+    {
+        $user = Auth::user();
+        if (! $user) {
+            throw new AuthenticationException("Called from an invalid auth context!");
+        }
+        if (! is_a($user, static::class)) {
+            throw new AuthenticationException("This Authenticatable is not a " . static::class);
+        }
+
+        return $user;
     }
 }
