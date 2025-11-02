@@ -6,14 +6,14 @@ use Illuminate\Container\Container;
 use Illuminate\Contracts\Auth\Factory as AuthFactory;
 use Illuminate\Contracts\Auth\Guard;
 use Illuminate\Foundation\Auth\User;
-use Mockery;
+use Mockery as m;
 use PHPUnit\Framework\TestCase;
 
 class AuthenticatableTest extends TestCase
 {
     protected function tearDown(): void
     {
-        Mockery::close();
+        m::close();
         Container::setInstance(null);
     }
 
@@ -49,10 +49,10 @@ class AuthenticatableTest extends TestCase
         $user = new User;
         $user->id = 1;
 
-        $guard = Mockery::mock(Guard::class);
+        $guard = m::mock(Guard::class);
         $guard->shouldReceive('user')->once()->andReturn($user);
 
-        $auth = Mockery::mock(AuthFactory::class);
+        $auth = m::mock(AuthFactory::class);
         $auth->shouldReceive('guard')->with(null)->once()->andReturn($guard);
 
         $container = new Container;
@@ -69,10 +69,10 @@ class AuthenticatableTest extends TestCase
         $user = new User;
         $user->id = 2;
 
-        $guard = Mockery::mock(Guard::class);
+        $guard = m::mock(Guard::class);
         $guard->shouldReceive('user')->once()->andReturn($user);
 
-        $auth = Mockery::mock(AuthFactory::class);
+        $auth = m::mock(AuthFactory::class);
         $auth->shouldReceive('guard')->with('admin')->once()->andReturn($guard);
 
         $container = new Container;
@@ -86,10 +86,10 @@ class AuthenticatableTest extends TestCase
 
     public function testGetCurrentReturnsNullWhenNoUserIsAuthenticated()
     {
-        $guard = Mockery::mock(Guard::class);
+        $guard = m::mock(Guard::class);
         $guard->shouldReceive('user')->once()->andReturn(null);
 
-        $auth = Mockery::mock(AuthFactory::class);
+        $auth = m::mock(AuthFactory::class);
         $auth->shouldReceive('guard')->with(null)->once()->andReturn($guard);
 
         $container = new Container;
